@@ -71,7 +71,7 @@
 @ extern ??_7__non_rtti_object@std@@6B@ __non_rtti_object_vtable
 @ extern ??_7bad_cast@std@@6B@ bad_cast_vtable
 @ extern ??_7bad_typeid@std@@6B@ bad_typeid_vtable
-# extern ??_7exception@@6B@ exception_old_vtable
+@ extern ??_7exception@@6B@ exception_old_vtable
 @ extern ??_7exception@std@@6B@ exception_vtable
 @ cdecl -arch=arm ??_Fbad_cast@std@@QAAXXZ(ptr) bad_cast_default_ctor
 @ thiscall -arch=i386 ??_Fbad_cast@std@@QAEXXZ(ptr) bad_cast_default_ctor

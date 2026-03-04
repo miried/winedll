@@ -1,54 +1,33 @@
 cmake_minimum_required(VERSION 3.22)
 
-file(GLOB MSVCR_SPEC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/../msvcr*/msvcr*.spec)
-set(UCRTBASE_SOURCE_SPEC ${CMAKE_CURRENT_SOURCE_DIR}/../ucrtbase/ucrtbase.spec)
-
-# Generated files in build directory
-set(MSVCRT_MERGED_SPEC ${CMAKE_CURRENT_BINARY_DIR}/msvcrt.spec)
 set(MSVCRT_GENERATED_STUBS ${CMAKE_CURRENT_BINARY_DIR}/generated_stubs.c)
 set(MSVCRT_DEF ${CMAKE_CURRENT_BINARY_DIR}/msvcrt.def)
 
-# Merge spec files
-add_custom_command(
-    OUTPUT ${MSVCRT_MERGED_SPEC}
-    COMMAND ${Python3_EXECUTABLE} ${MERGE_SPECS_TOOL}
-        ${MSVCR_SPEC_FILES}
-        ${UCRTBASE_SOURCE_SPEC}
-        ${MSVCRT_MERGED_SPEC}
-    DEPENDS
-        ${MSVCR_SPEC_FILES}
-        ${UCRTBASE_SOURCE_SPEC}
-        ${MERGE_SPECS_TOOL}
-        ${SPEC_PARSER_LIB}
-    COMMENT "Merging spec files"
-    VERBATIM
-)
-
-# Generate stub implementations from merged spec
+# Generate stub implementations from spec
 add_custom_command(
     OUTPUT ${MSVCRT_GENERATED_STUBS}
     COMMAND ${Python3_EXECUTABLE} ${GENERATE_STUBS_TOOL}
         --arch i386
-        ${MSVCRT_MERGED_SPEC}
+        ${CMAKE_CURRENT_SOURCE_DIR}/msvcrt.spec
         ${MSVCRT_GENERATED_STUBS}
     DEPENDS
-        ${MSVCRT_MERGED_SPEC}
+        ${CMAKE_CURRENT_SOURCE_DIR}/msvcrt.spec
         ${GENERATE_STUBS_TOOL}
         ${SPEC_PARSER_LIB}
-    COMMENT "Generating stubs"
+    COMMENT "Generating msvcrt stubs"
     VERBATIM
 )
 
-# Generate .def file from merged spec
+# Generate .def file from spec
 add_custom_command(
     OUTPUT ${MSVCRT_DEF}
     COMMAND ${Python3_EXECUTABLE} ${GENERATE_DEF_TOOL}
         --arch i386
         --no-stdcall-suffix
-        ${MSVCRT_MERGED_SPEC}
+        ${CMAKE_CURRENT_SOURCE_DIR}/msvcrt.spec
         ${MSVCRT_DEF}
     DEPENDS
-        ${MSVCRT_MERGED_SPEC}
+        ${CMAKE_CURRENT_SOURCE_DIR}/msvcrt.spec
         ${GENERATE_DEF_TOOL}
         ${SPEC_PARSER_LIB}
     COMMENT "Generating msvcrt.def"
@@ -85,7 +64,6 @@ add_library(msvcrt SHARED
     mbcs.c
     misc.c
     # onexit.c
-    printf.c
     process.c
     scanf.c
     sincos.c
@@ -107,7 +85,8 @@ set_target_properties(msvcrt PROPERTIES OUTPUT_NAME msvcrt)
 target_compile_definitions(msvcrt
     PRIVATE
         _CRTIMP=
-        _NTSYSTEM_ # stub ntdll calls
+        _MSVCR_VER=0
+        _NTSYSTEM_
         __WINE_PE_BUILD
 )
 

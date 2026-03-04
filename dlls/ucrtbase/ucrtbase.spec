@@ -2470,7 +2470,7 @@
 @ cdecl remquof(float float ptr)
 @ cdecl remquol(double double ptr) remquo
 @ cdecl rename(str str)
-# cdecl -arch=i386 rewind(ptr) rewind_preserve_stack
+@ cdecl -arch=i386 rewind(ptr) rewind_preserve_stack
 @ cdecl -arch=!i386 rewind(ptr)
 @ cdecl rint(double)
 @ cdecl rintf(float)
@@ -2535,8 +2535,8 @@
 @ cdecl system(str)
 @ cdecl tan(double)
 @ cdecl -arch=!i386 tanf(float)
-# cdecl tanh(double)
-# cdecl -arch=!i386 tanhf(float)
+@ cdecl tanh(double)
+@ cdecl -arch=!i386 tanhf(float)
 @ cdecl terminate()
 @ cdecl tgamma(double)
 @ cdecl tgammaf(float)
@@ -2583,7 +2583,7 @@
 @ cdecl wcstod(wstr ptr)
 @ cdecl wcstof(ptr ptr)
 @ stub wcstoimax
-# cdecl wcstok(wstr wstr ptr)
+@ cdecl wcstok(wstr wstr ptr)
 @ cdecl wcstok_s(ptr wstr ptr)
 @ cdecl wcstol(wstr ptr long)
 @ cdecl wcstold(wstr ptr) wcstod

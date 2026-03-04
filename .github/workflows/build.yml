@@ -11,7 +11,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v5
+      uses: actions/checkout@v6
 
     - name: Install dependencies
       run: |
@@ -30,10 +30,10 @@ jobs:
       run: cmake --build --preset release
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v7
       with:
-        name: msvcrt
-        path: build/release/dlls/msvcrt/msvcrt.dll
+        name: dlls
+        path: build/release/dlls/*/*.dll
         if-no-files-found: error
 
   release:
@@ -47,10 +47,15 @@ jobs:
 
       steps:
         - name: Download static debug
-          uses: actions/download-artifact@v6
+          uses: actions/download-artifact@v8
           with:
-            path: artifacts
+            path: download
             merge-multiple: true
+
+        - name: Flatten artifacts
+          run: |
+            mkdir -p artifacts
+            find download -type f -exec mv {} artifacts \;
 
         - name: Publish release
           uses: softprops/action-gh-release@v2

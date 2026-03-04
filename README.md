@@ -1,16 +1,16 @@
 # winedll
 
-This repository builds a standalone, universal version of Wine's msvcrt/ucrtbase using Clang.
+This repository builds standalone versions of Wine's msvcrt/ucrtbase DLLs using Clang.
 
-The final DLL is a drop-in replacement for all Microsoft Visual C++ runtime libraries:
+The following Microsoft Visual C++ runtime libraries are built:
 - msvcrt.dll
 - msvcr70.dll
+- msvcr71.dll
 - msvcr80.dll
 - msvcr90.dll
 - msvcr100.dll
 - msvcr110.dll
 - msvcr120.dll
-- msvcr140.dll
 - ucrtbase.dll
 
 ## Building
@@ -20,9 +20,9 @@ cmake --preset debug
 cmake --build --preset debug
 ```
 
-The built DLL will be located at `build/debug/dlls/msvcrt/msvcrt.dll`.
+The built DLLs will be located at `build/debug/dlls/*/*.dll`.
 
-Use `--preset release` to build a release binary to `build/release/dlls/msvcrt/msvcrt.dll`.
+Use `--preset release` to build a release binary to `build/release/dlls/*/*.dll`.
 
 ## License
 
