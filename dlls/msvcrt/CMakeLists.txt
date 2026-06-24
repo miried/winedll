@@ -34,6 +34,42 @@ add_custom_command(
     VERBATIM
 )
 
+# Generate an import library so other DLLs (e.g. msvcirt) can import msvcrt.
+set(MSVCRT_IMPORT_DEF ${CMAKE_CURRENT_BINARY_DIR}/msvcrt_import.def)
+set(MSVCRT_IMPORT_LIB ${CMAKE_CURRENT_BINARY_DIR}/msvcrt.lib)
+
+add_custom_command(
+    OUTPUT ${MSVCRT_IMPORT_DEF}
+    COMMAND ${Python3_EXECUTABLE} ${GENERATE_DEF_TOOL}
+        --arch i386
+        --imports-only
+        ${CMAKE_CURRENT_SOURCE_DIR}/msvcrt.spec
+        ${MSVCRT_IMPORT_DEF}
+    DEPENDS
+        ${CMAKE_CURRENT_SOURCE_DIR}/msvcrt.spec
+        ${GENERATE_DEF_TOOL}
+        ${SPEC_PARSER_LIB}
+    COMMENT "Generating msvcrt import def"
+    VERBATIM
+)
+
+add_custom_command(
+    OUTPUT ${MSVCRT_IMPORT_LIB}
+    COMMAND llvm-dlltool -m i386 -k -d ${MSVCRT_IMPORT_DEF} -l ${MSVCRT_IMPORT_LIB}
+    DEPENDS ${MSVCRT_IMPORT_DEF}
+    COMMENT "Generating msvcrt import library"
+    VERBATIM
+)
+
+add_custom_target(msvcrt_import ALL DEPENDS ${MSVCRT_IMPORT_LIB})
+
+add_library(msvcrt_import_lib STATIC IMPORTED GLOBAL)
+set_target_properties(msvcrt_import_lib PROPERTIES
+    IMPORTED_LOCATION ${MSVCRT_IMPORT_LIB}
+)
+
+add_dependencies(msvcrt_import_lib msvcrt_import)
+
 add_library(msvcrt SHARED
     concurrency.c
     console.c
