@@ -4,6 +4,7 @@ This repository builds standalone versions of Wine's msvcrt/ucrtbase DLLs using 
 
 The following Microsoft Visual C++ runtime libraries are built:
 - msvcrt.dll
+- msvcrt40.dll
 - msvcr70.dll
 - msvcr71.dll
 - msvcr80.dll
