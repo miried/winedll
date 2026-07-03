@@ -3,6 +3,7 @@
 This repository builds standalone versions of Wine's msvcrt/ucrtbase DLLs using Clang.
 
 The following Microsoft Visual C++ runtime libraries are built:
+- crtdll.dll
 - msvcrt.dll
 - msvcr70.dll
 - msvcr71.dll
